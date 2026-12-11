@@ -46,3 +46,8 @@ minutes in total. The scripts check the explicit examples of Section 5; they do 
 ```
 cd paper && pdflatex small_volumes.tex && pdflatex small_volumes.tex
 ```
+
+## Licence
+
+The code in `checks/` is released under the MIT licence (see `LICENSE`). The paper in `paper/` is released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
