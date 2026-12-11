@@ -5,6 +5,8 @@ Paper and numerical checks for
 > H. Hertault, *Every non-zero integer is a volume: small volumes and negative degrees in the volume quantisation of
 > Chamseddine, Connes and Mukhanov* (December 2026).
 
+Archived on Zenodo: [doi:10.5281/zenodo.25094021](https://doi.org/10.5281/zenodo.25094021) (all versions).
+
 In the two-sided higher Heisenberg relation of Chamseddine, Connes and Mukhanov
 ([arXiv:1411.0977](https://arxiv.org/abs/1411.0977)), the volume of a compact n-manifold M is `deg φ + deg ψ` for two maps
 `φ, ψ : M → Sⁿ` whose Jacobians have a nowhere-vanishing sum. They proved that every integer m ≥ 5 is such a volume on a spin
