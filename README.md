@@ -47,6 +47,11 @@ minutes in total. The scripts check the explicit examples of Section 5; they do 
 cd paper && pdflatex small_volumes.tex && pdflatex small_volumes.tex
 ```
 
+## Contributors
+
+* Hugo Hertault, author.
+* Claude (Anthropic), AI assistant: proofs, verification code and drafting, under the author's direction.
+
 ## Licence
 
 The code in `checks/` is released under the MIT licence (see `LICENSE`). The paper in `paper/` is released under
