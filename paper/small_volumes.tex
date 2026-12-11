@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\CPb}{\overline{\mathbb{CP}}{}}
+\newcommand{\inter}[1]{\mathring{#1}}
+\DeclareMathOperator{\vol}{vol}
+
+\title{Every non-zero integer is a volume:\\ small volumes and negative degrees in the volume quantisation\\ of Chamseddine, Connes and Mukhanov}
+\author{Hugo Hertault\thanks{Tahiti, French Polynesia. \texttt{hugohertault@yahoo.fr}}}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+In the two-sided higher Heisenberg relation of Chamseddine, Connes and Mukhanov, the volume of a compact manifold $M$ of dimension
+$n$ is the sum $\deg\phi+\deg\psi$ of the degrees of two maps $\phi,\psi:M\to S^n$ whose Jacobians have a nowhere-vanishing sum. They
+proved that every integer $m\geq5$ is such a volume when $M$ is a spin four-manifold. We show that the bound is not needed: on every
+closed connected oriented manifold that is parallelizable outside a point, which includes every surface, every three-manifold and
+every spin four-manifold, the pairs of degrees that occur are exactly the pairs $(a,b)$ with $a+b\neq0$. In particular every non-zero
+integer is a volume, a torus or a K3 surface of one quantum included, and one of the two maps can always be taken of degree zero.
+The proof combines the lemma of Chamseddine, Connes and Mukhanov that reduces the problem to an immersion with maps that are
+degenerate on a large set, collapse maps, instead of the branched covers used so far; pairs with a negative degree need in addition a
+volume-preserving change of variables. Beyond spin, we obtain all volumes for four-manifolds whose second Stiefel--Whitney class is
+dual to an embedded sphere of square zero, for instance $\CP^2\#\CPb^2$. Explicit pairs on the torus, on spheres and on the two
+sphere bundles over $S^2$ are given, and checked numerically by scripts provided with the paper.
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction}
+
+Chamseddine, Connes and Mukhanov introduced a higher analogue of the Heisenberg commutation relation, in which the Dirac operator
+$D$ of a compact spin manifold $M$ of even dimension $n$ plays the role of momentum and the Feynman slash of scalar fields the role of
+position~\cite{CCMprl,CCMjhep}. In its two-sided form, in dimensions $2$ and $4$, the relation involves two maps
+$\phi,\psi:M\to S^n$, and it forces the volume form of the metric to be
+\begin{equation}
+  \omega=\phi^\#(\alpha)+\psi^\#(\alpha),
+  \label{eq:omega}
+\end{equation}
+where $\alpha$ is the volume form of $S^n$ normalised to total volume $1$. The volume of $M$ is then the integer $\deg\phi+\deg\psi$.
+This leads to the following definitions~\cite{CCMjhep}, which make sense for a closed oriented smooth manifold $M$ of any dimension $n$:
+\begin{align*}
+  D(M)&=\{(\phi,\psi)\ :\ \phi,\psi:M\to S^n\ \text{smooth},\ \phi^\#(\alpha)+\psi^\#(\alpha)\ \text{vanishes nowhere}\},\\
+  q(M)&=\{\deg\phi+\deg\psi\ :\ (\phi,\psi)\in D(M)\}\subset\Z .
+\end{align*}
+For a connected spin Riemannian manifold of dimension $2$ or $4$, the two-sided relation has a solution if and only if the volume, in
+the units of~\cite{CCMjhep}, belongs to $q(M)$~\cite[Theorem~6]{CCMjhep}. The question of which volumes are allowed is thus a question of
+differential topology: which integers belong to $q(M)$?
+
+A single map with nowhere-vanishing Jacobian is a covering of the sphere, so one map only gives spheres; the point of two maps is that
+each can be non-degenerate where the other is not. The results of~\cite{CCMjhep} on $q(M)$ are the following.
+\begin{itemize}
+\item If $D(M)\neq\emptyset$ then the product of any two Stiefel--Whitney classes of $M$ vanishes; in dimension four $w_2(M)^2=0$,
+  which excludes $\CP^2$~\cite[Lemma~8]{CCMjhep}. This obstruction is due to Sikorav and Sévennec, and Sévennec is credited
+  in~\cite{CCMjhep} with the converse in dimension four~\cite{Sevennec2014}.
+\item If $J_\phi\geq0$, a second map $\psi$ with $(\phi,\psi)\in D(M)$ exists if and only if a neighbourhood of the zero set of $J_\phi$
+  immerses in $\R^n$, and $\psi$ can then be chosen of degree $0$~\cite[Lemma~9]{CCMjhep}.
+\item For $n=2,3$, $q(M)$ contains all sufficiently large integers~\cite[Lemma~7]{CCMjhep}; for $M=N\times S^1$ with $N$ a closed oriented
+  three-manifold, the degree of every ramified cover $M\to S^4$ belongs to $q(M)$~\cite[Theorem~10, Remark~11]{CCMjhep}.
+\item For every closed connected spin four-manifold, $q(M)$ contains all integers $m\geq5$~\cite[Theorem~12]{CCMjhep}. The number
+  $5$ comes from the theorem of Iori and Piergallini, that every closed oriented four-manifold is a cover of $S^4$ of any degree $m\geq5$
+  branched over a smooth surface~\cite{IoriPiergallini2002,Piergallini1995}, in the form used in~\cite{CCMjhep}.
+\end{itemize}
+These statements are repeated in the later survey~\cite{Connes2017}. They leave open whether a given manifold has a smallest volume
+larger than one quantum, and which individual pairs of degrees occur.
+
+In all the constructions above, the first map is a branched cover: its Jacobian vanishes on a small set, and Lemma~9 is used to repair
+it there. The observation of this note is that the lemma applies equally well to the opposite extreme, a map whose Jacobian vanishes
+on almost all of $M$. The simplest map of degree one from $M$ to $S^n$ collapses the complement of a ball to a point. Its Jacobian
+vanishes outside the ball, and the complement of a ball immerses in $\R^n$ as soon as $M$ minus a point is parallelizable. This already
+gives the pair of degrees $(1,0)$, so one quantum, on every spin four-manifold. Pushing the same idea gives a complete answer.
+
+Recall that a closed connected manifold $M$ is \emph{almost parallelizable} if $M$ minus a point has trivial tangent bundle.
+Every closed oriented surface and every closed oriented three-manifold is almost parallelizable. A closed oriented four-manifold is
+almost parallelizable if and only if it is spin (Section~\ref{sec:prelim}).
+
+\begin{theorem}\label{thm:main}
+Let $M$ be a closed connected oriented smooth manifold of dimension $n\geq2$ that is almost parallelizable. Then
+\[
+  \{(\deg\phi,\deg\psi)\ :\ (\phi,\psi)\in D(M)\}=\{(a,b)\in\Z^2\ :\ a+b\neq0\}.
+\]
+In particular $q(M)=\Z\setminus\{0\}$.
+\end{theorem}
+
+The condition $a+b\neq0$ is necessary on any connected $M$, because $\omega$ has constant sign and $\int_M\omega=\deg\phi+\deg\psi$. So
+the theorem says that for these manifolds there is no other restriction.
+
+\begin{corollary}\label{cor:ccm}
+Let $M$ be a closed connected oriented surface, or a closed connected spin four-manifold. For every integer $m\geq1$ there is a
+Riemannian metric on $M$ of volume $m$, in the units of~\cite{CCMjhep}, for which the two-sided relation of~\cite{CCMjhep} has a solution.
+Its two maps can be chosen with degrees $(m,0)$, or with any other degrees $(a,b)$ such that $a+b=m$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main} there is a pair $(\phi,\psi)\in D(M)$ with the given degrees and $\omega>0$. Choose a metric with volume form
+$\omega$; the statement is then~\cite[Theorem~6]{CCMjhep}.
+\end{proof}
+
+For a spin four-manifold this replaces $m\geq5$ in~\cite[Theorem~12]{CCMjhep} by $m\geq1$. The torus $T^4$, the K3 surface or
+$S^2\times S^2$ can consist of a single quantum. In dimensions two and three it replaces ``sufficiently large'' by ``non-zero'' for every
+closed oriented manifold. The pairs with one negative degree, such as $(2,-1)$, are of a different nature from the others: there the
+two maps carry volumes of opposite signs on a common region, and the construction needs a map of degree one, supported in a region
+holding more than half of the sphere, whose Jacobian stays below $2$ (Lemma~\ref{lem:bubble}).
+
+The spin condition can be relaxed. In dimension four the necessary condition is $w_2(M)^2=0$.
+
+\begin{theorem}\label{thm:beyond}
+Let $M$ be a closed connected oriented smooth four-manifold. Suppose that $w_2(M)$ is Poincar\'e dual, modulo $2$, to a smoothly embedded
+$2$-sphere with trivial normal bundle. Then for all integers $a,b\geq0$ with $a+b\geq1$ there is a pair $(\phi,\psi)\in D(M)$ with degrees $(a,b)$,
+and $q(M)=\Z\setminus\{0\}$.
+\end{theorem}
+
+The hypothesis holds for spin manifolds (take a small sphere in a ball), for the non-spin manifold $\CP^2\#\CPb^2$, for
+$N\#(\CP^2\#\CPb^2)$ with $N$ spin, and therefore for $k\,\CP^2\#k\,\CPb^2$ for every $k\geq1$ (Section~\ref{sec:beyond}).
+
+The proofs are short and use only classical tools: the immersion theorem of Hirsch and Po\'enaru for open parallelizable manifolds,
+which is also the tool of~\cite{CCMjhep}, and, for negative degrees, the theorem of Moser, Banyaga and Dacorogna--Moser on volume forms on
+a manifold with boundary. Section~\ref{sec:prelim} fixes conventions and gives four lemmas. Theorem~\ref{thm:main} is proved in
+Section~\ref{sec:proof} and Theorem~\ref{thm:beyond} in Section~\ref{sec:beyond}. Section~\ref{sec:examples} gives explicit pairs: a
+torus of one quantum, pairs of degrees $(a,-k)$ on spheres, and one quantum on the two $S^2$-bundles over $S^2$. They are checked
+numerically by the scripts described in Section~\ref{sec:code}. Section~\ref{sec:open} lists what remains open.
+
+\paragraph{Relation to earlier work.} The idea of immersing the complement of a point appears in~\cite[Remark~11]{CCMjhep}, attributed
+to Sikorav, for $M=N\times S^1$ and a ramified cover as first map. What is added here is the choice of the first map, which removes the
+restriction on the degree, the treatment of all pairs of degrees, and the non-spin case of Theorem~\ref{thm:beyond}. The
+preprint~\cite{Sevennec2014} is cited in~\cite{CCMjhep} for the equivalence of $D(M)\neq\emptyset$ with $w_2^2=0$ in dimension four; we
+have not been able to consult it, and we do not know whether its construction gives information on the degrees. The statements
+on $q(M)$ in~\cite{CCMjhep} and in~\cite{Connes2017}, which is later, are those recalled above.
+
+% =====================================================================================================
+\section{Conventions and four lemmas}\label{sec:prelim}
+
+Manifolds and maps are smooth. $M$ is a closed connected oriented manifold of dimension $n\geq2$, with a fixed positive volume form $dV$.
+For $\phi:M\to S^n$ the Jacobian $J_\phi$ is the function defined by $\phi^\#(\alpha)=J_\phi\,dV$, so that $\deg\phi=\int_MJ_\phi\,dV$.
+A pair $(\phi,\psi)$ is in $D(M)$ when $J_\phi+J_\psi$ vanishes nowhere. Composing both maps with a reflection of $S^n$ changes the sign of
+both Jacobians and of both degrees, and exchanging the maps exchanges the degrees. A \emph{closed ball} in a manifold is the image of
+a smooth embedding of the closed unit ball of $\R^n$. For $p\in S^n$, $\sigma_p:\R^n\to S^n\setminus\{-p\}$ is the inverse of the
+stereographic projection from $-p$, an orientation-preserving diffeomorphism with $\sigma_p(0)=p$.
+
+\paragraph{Immersions.} We use the following theorem of Hirsch and Po\'enaru~\cite{Hirsch1961,Poenaru1962} (see also~\cite{Phillips1967}):
+\emph{an $n$-manifold with trivial tangent bundle and no compact component immerses in $\R^n$.} Composing with a reflection on each component,
+the immersion can be taken orientation-preserving.
+
+If $M$ is almost parallelizable and $V\subsetneq M$ is open, then $V$ has an orientation-preserving immersion in $\R^n$. Indeed, $V$ lies in
+the complement of a point, so its tangent bundle is trivial; and no component of $V$ is compact, since a compact component would be open
+and closed in $M$.
+
+\paragraph{Almost parallelizable manifolds.} The complement of a point in a closed surface retracts onto a graph, over which an oriented
+plane bundle is trivial. Closed oriented three-manifolds are parallelizable. If $M$ is a closed oriented four-manifold, $M_0=M$ minus a
+point has the homotopy type of a complex of dimension $3$, and the obstructions to trivialising the oriented bundle $TM_0$ lie in
+$H^2(M_0;\pi_1SO(4))$, where the obstruction is $w_2$, and in $H^3(M_0;\pi_2SO(4))=0$. Since $H^2(M;\Z/2)\to H^2(M_0;\Z/2)$ is injective,
+$M$ is almost parallelizable exactly when $w_2(M)=0$, that is, when $M$ is spin. In any dimension, stably parallelizable
+manifolds are almost parallelizable~\cite{KervaireMilnor1963}; this covers spheres, products of spheres and Lie groups.
+
+\begin{lemma}[collapse maps]\label{lem:collapse}
+Let $B\subset M$ be a closed ball and $N\in S^n$. There is a map $\kappa:M\to S^n$ that is constant equal to $N$ on $M\setminus\inter B$
+and restricts to an orientation-preserving diffeomorphism of $\inter B$ onto $S^n\setminus\{N\}$. It has degree $1$ and $J_\kappa\geq0$.
+\end{lemma}
+
+\begin{proof}
+Identify $B$ with the closed unit ball by an orientation-preserving embedding, with polar coordinates $(r,\Theta)$, and set $\kappa=\sigma_{-N}\big(h(r)\Theta\big)$ on $\inter B$,
+with $h(r)=r\,e^{1/(1-r)-1}$. The function $h$ is increasing from $0$ to $\infty$ and linear near $0$, so $\kappa$ is a diffeomorphism of
+$\inter B$ onto $S^n\setminus\{N\}$. In the stereographic coordinate centred at $N$ the map reads $\Theta/h(r)$, up to a linear isometry, and $1/h$ vanishes to
+all orders at $r=1$; so $\kappa$ extends smoothly by $N$.
+\end{proof}
+
+The next lemma is a version of~\cite[Lemma~9]{CCMjhep}, which is the case where $\psi$ is constant. We give the proof, which is the one
+of~\cite{CCMjhep}, because we need the slightly more general statement and the fact that $\psi$ is changed only near the zero set.
+
+\begin{lemma}[repair by a small immersion]\label{lem:repair}
+Let $\phi,\psi:M\to S^n$ be such that $J_\phi+J_\psi\geq0$, with zero set $R$. Suppose that $R$ has an open neighbourhood $V$ on which $\psi$
+is constant, and that $V$ has an orientation-preserving immersion $f:V\to\R^n$. Then there is a map $\psi'$, homotopic to $\psi$ and equal to
+$\psi$ outside $V$, such that $J_\phi+J_{\psi'}>0$ everywhere. In particular $(\phi,\psi')\in D(M)$ and $\deg\psi'=\deg\psi$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be the value of $\psi$ on $V$. Choose a function $\chi:M\to[0,1]$ with compact support in $V$, equal to $1$ on a neighbourhood
+$V_1$ of $R$, and let $g=\chi f$, extended by $0$. For $\lambda>0$ set $\psi_\lambda=\sigma_p(\lambda g)$ on $V$ and $\psi_\lambda=\psi$ outside
+$V$. Outside the support of $\chi$ in $V$ we have $\psi_\lambda=\sigma_p(0)=p=\psi$, so $\psi_\lambda$ is smooth, and $\psi_\lambda\to\psi$
+as $\lambda\to0$. On $V$ we have $J_\psi=0$, hence $J_\phi\geq0$. On $V_1$ the map $\psi_\lambda=\sigma_p\circ(\lambda f)$ is an
+orientation-preserving immersion, so $J_{\psi_\lambda}>0$ and the sum is positive. The set $C=\operatorname{supp}\chi\setminus V_1$ is compact
+and does not meet $R$, so $J_\phi\geq\varepsilon$ on $C$ for some $\varepsilon>0$. Since $\lambda g$ is $\lambda$ times a fixed map with
+compact support, $|J_{\psi_\lambda}|\leq c\,\lambda^n$ on $M$ for a constant $c$. For $c\lambda^n<\varepsilon$ the sum is positive on $C$.
+Elsewhere $\psi_\lambda=\psi$ and $J_\phi+J_\psi>0$.
+\end{proof}
+
+For the third lemma write $S^n=\{(z,x)\in\C\times\R^{n-1}:|z|^2+|x|^2=1\}$ and $\Sigma=\{z=0\}$, a sphere of dimension $n-2$ (two points if
+$n=2$). With $z=re^{i\theta}$ and $x=\sqrt{1-r^2}\,\varpi$, $\varpi\in S^{n-2}$, the round metric is
+$dr^2/(1-r^2)+r^2d\theta^2+(1-r^2)\,d\varpi^2$. On $S^n\setminus\Sigma$ the functions $(\theta,x)$ are coordinates with values in $S^1\times\inter B^{n-1}$, and
+\begin{equation}
+  \alpha=c_n\,r(1-r^2)^{\frac{n-3}2}\,dr\,d\theta\,d\varpi=c_n\,d\theta\,d^{\,n-1}x ,
+  \label{eq:flat}
+\end{equation}
+with $c_n$ a constant: in these coordinates $\alpha$ is a flat volume. The region $\{|z|\geq\delta\}$ has volume $(1-\delta^2)^{(n-1)/2}$.
+
+\begin{lemma}[a map of degree $a$ with constant Jacobian]\label{lem:ga}
+For every integer $a\geq1$ and every $\delta\in(0,1)$ there is a map $g_a:S^n\to S^n$ of degree $a$ that fixes $\Sigma$ pointwise, with
+$J_{g_a}\geq0$, $J_{g_a}=a$ on $\{|z|\geq\delta\}$, and $J_{g_a}>0$ outside $\Sigma$. Here the Jacobian is taken with respect to $\alpha$.
+\end{lemma}
+
+\begin{proof}
+For $a=1$ take the identity. For $a\geq2$ choose $\rho:[0,1]\to[0,1]$ smooth with $\rho'>0$ on $(0,1]$, $\rho(r)=r^a$ near $0$ and
+$\rho(r)=r$ on $[\delta,1]$, and set
+\[
+  g_a(z,x)=\Big(\rho(r)\,e^{ia\theta},\ \sqrt{1-\rho(r)^2}\;\varpi\Big).
+\]
+Near $\Sigma$ the first component is $z^a$ and the second is $\sqrt{(1-r^{2a})/(1-r^2)}\;x$; on $\{r\geq\delta\}$ the map is
+$(re^{i\theta},x)\mapsto(re^{ia\theta},x)$. So $g_a$ is smooth, and by~\eqref{eq:flat}
+\[
+  J_{g_a}=\frac{a\,\rho\rho'\,(1-\rho^2)^{\frac{n-3}2}}{r\,(1-r^2)^{\frac{n-3}2}} ,
+\]
+which is positive for $r>0$ and equal to $a$ where $\rho(r)=r$. The degree is $a$.
+\end{proof}
+
+\begin{lemma}[bubbles with bounded Jacobian]\label{lem:bubble}
+Let $K\subset S^n$ be a closed ball, of volume $\beta=\int_K\alpha$, and let $J_0>1/\beta$. There is a map $s:S^n\to S^n$ of degree $1$,
+constant on a neighbourhood of $S^n\setminus\inter K$, with $0\leq J_s\leq J_0$.
+\end{lemma}
+
+The bound cannot be improved: a map of degree one supported in $K$ has $\int_KJ_s\,\alpha=1$, so $\sup J_s\geq1/\beta$.
+
+\begin{proof}
+\emph{Round balls.} Suppose first that $K$ is the geodesic ball $B(c,t_1)$. Let $T(t)$ be the volume of $B(c,t)$; then $T(t)=t^n\,p(t^2)$
+with $p$ smooth and positive, and $1-T(\pi-\mu)=T(\mu)$. Since $J_0\beta>1$ there is a smooth function $h:[0,\beta]\to[0,1]$ with
+$0\leq h'\leq J_0$, $h(T)=c_0T$ near $0$ for some $c_0>0$, $h=1$ on a neighbourhood of $\beta$, and $(1-h)^{1/n}$ smooth; the last
+condition holds, for instance, if $1-h(T)=\exp(-n/(T_*-T))$ to the left of the point $T_*$ where $h$ reaches $1$. Define
+$\lambda:[0,t_1]\to[0,\pi]$ by $T(\lambda(t))=h(T(t))$ and let $s$ be, in geodesic polar coordinates about $c$, the map
+$(t,u)\mapsto(\lambda(t),u)$ on $K$, and the constant $-c$ outside. Near $t=0$ the relation reads
+$\lambda\,p(\lambda^2)^{1/n}=c_0^{1/n}\,t\,p(t^2)^{1/n}$, so $\lambda$ is a smooth odd function of $t$ and $s$ is smooth at $c$. Where
+$0<h<1$, $\lambda$ is smooth by the implicit function theorem. Near $T_*$, $\mu=\pi-\lambda$ satisfies $\mu\,p(\mu^2)^{1/n}=(1-h(T(t)))^{1/n}$,
+so $\mu$ is a smooth function of $t$, and $\lambda=\pi$ beyond. Hence $s$ is smooth and equal to $-c$ near $\partial K$. It maps $B(c,t)$
+onto $B(c,\lambda(t))$, of volume $h(T(t))$, and it is radial, so $J_s=h'(T(t))\in[0,J_0]$, and $\deg s=h(\beta)-h(0)=1$.
+
+\emph{General case.} Let $K'$ be a geodesic ball of volume $\beta$ and $F_0:K\to K'$ an orientation-preserving diffeomorphism. The volume
+forms $\alpha$ and $F_0^\#\alpha$ on $K$ have the same integral. By the theorem of Banyaga~\cite{Banyaga1974} and
+Dacorogna--Moser~\cite{DacorognaMoser1990}, which extends Moser's theorem~\cite{Moser1965} to compact manifolds with boundary, there is a
+diffeomorphism $G$ of $K$ with $G^\#(F_0^\#\alpha)=\alpha$. Then $F=F_0\circ G$ is a volume-preserving diffeomorphism from $K$ to $K'$. If $s'$
+is the map just constructed for $K'$, the map equal to $s'\circ F$ on $K$ and constant outside has the required properties.
+\end{proof}
+
+% =====================================================================================================
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $a+b\neq0$. By the two symmetries of Section~\ref{sec:prelim} we may assume $a+b\geq1$ and $a\geq b$. Then $a\geq1$, and if $b<0$,
+writing $b=-k$, we have $a\geq k+1$. We construct a pair with degrees $(a,b)$ and $J_\phi+J_\psi>0$.
+
+\emph{Step 1: data on the sphere.} Put $k=|b|$. Choose $\delta\in(0,1)$ and disjoint closed balls $K_1,\dots,K_{\max(k,1)}$ contained in
+$\{|z|>\delta\}\subset S^n$, with the following additional property when $b<0$: each $K_j$ has volume larger than $1/a$. This is possible.
+In the flat coordinates~\eqref{eq:flat}, the $k$ sectors $\{2\pi(j-1)/k<\theta<2\pi j/k,\ |x|<\sqrt{1-\delta^2}\}$ are disjoint open convex
+sets, each of volume $(1-\delta^2)^{(n-1)/2}/k$. Since $k<a$, this is larger than $1/a$ for $\delta$ small, and an open convex set
+contains convex bodies with smooth boundary of volume arbitrarily close to its own. Such a body is a closed ball.
+
+Let $g_a$ be the map of Lemma~\ref{lem:ga} for this $\delta$, and define $\hat s:S^n\to S^n$ as follows. Fix a point $p$. If $b=0$, $\hat s$
+is the constant $p$. If $b>0$, $\hat s$ is the constant $p$ outside the $K_j$ and, on each $K_j$, a collapse map of $K_j$ onto $S^n$ with
+value $p$ outside $\inter K_j$ (Lemma~\ref{lem:collapse}). If $b<0$, choose $J_0<a$ larger than $1/\vol(K_j)$ for all $j$; on $K_j$,
+$\hat s=\iota_j\circ s_j$, where $s_j$ is the bubble of Lemma~\ref{lem:bubble} for $K_j$ and $J_0$, and $\iota_j$ is an orientation-reversing
+isometry of $S^n$ that sends the constant value of $s_j$ to $p$; outside the $K_j$, $\hat s=p$. In all cases $\hat s$ is smooth, of degree
+$b$, and constant on the open set $S^n\setminus\bigcup_jK_j$. Moreover
+\begin{equation}
+  J_{g_a}+J_{\hat s}\geq0\ \text{ on } S^n,\qquad J_{g_a}+J_{\hat s}>0\ \text{ on } S^n\setminus\Sigma .
+  \label{eq:sphere}
+\end{equation}
+Indeed, outside the $K_j$ the sum is $J_{g_a}$. On $K_j$ we have $J_{g_a}=a$, and $J_{\hat s}\geq0$ if $b>0$, while
+$J_{\hat s}=-J_{s_j}\geq-J_0>-a$ if $b<0$.
+
+\emph{Step 2: transfer to $M$.} Let $B\subset M$ be a closed ball, $N$ a point of $\Sigma$, and $\kappa:M\to S^n$ the collapse map of
+Lemma~\ref{lem:collapse}. Set
+\[
+  \phi=g_a\circ\kappa,\qquad \psi_0=\hat s\circ\kappa .
+\]
+Then $\deg\phi=a$, $\deg\psi_0=b$ and $J_\phi+J_{\psi_0}=\big((J_{g_a}+J_{\hat s})\circ\kappa\big)\,J_\kappa\geq0$, where $J_\kappa$ is taken with
+respect to $\alpha$ and $dV$. Since $J_\kappa>0$ on $\inter B$ and $\kappa(M\setminus\inter B)=N\in\Sigma$, the zero set of the sum is, by~\eqref{eq:sphere},
+\[
+  R=\kappa^{-1}(\Sigma)\quad(a\geq2),\qquad R=M\setminus\inter B\quad(a=1).
+\]
+The open set $V=\kappa^{-1}\big(S^n\setminus\bigcup_jK_j\big)$ contains $R$, because the $K_j$ do not meet $\Sigma$, and $\psi_0$ is constant
+on $V$. Finally $V\neq M$, since $\kappa$ is onto.
+
+\emph{Step 3: repair.} $M$ is almost parallelizable and $V$ is a proper open subset, so $V$ has an orientation-preserving immersion in
+$\R^n$ (Section~\ref{sec:prelim}). Lemma~\ref{lem:repair} gives $\psi$ with $\deg\psi=b$ and $J_\phi+J_\psi>0$. \qed
+
+\begin{remark}\label{rem:simple}
+For $b\geq0$ the proof uses neither Lemma~\ref{lem:ga} nor Lemma~\ref{lem:bubble} in an essential way: one can take for $\phi$ a
+collapse map on $a$ disjoint balls, and for $\psi_0$ a collapse map on $b$ small balls inside them. The case $(m,0)$ is then three lines:
+$\phi$ collapses the complement of $m$ balls, a neighbourhood of this complement immerses in $\R^n$, and Lemma~9 of~\cite{CCMjhep} applies.
+The second map is a small correction of degree zero that carries no volume. What the two-sided relation requires is not two sources of
+volume but two sources of non-degeneracy.
+\end{remark}
+
+\begin{remark}
+On $M=S^n$ the collapse $\kappa$ is not needed, and Lemma~\ref{lem:bubble} can be replaced by an explicit map with the symmetry of
+$g_a$; see Section~\ref{sec:sphereex}.
+\end{remark}
+
+% =====================================================================================================
+\section{Beyond spin: proof of Theorem~\ref{thm:beyond}}\label{sec:beyond}
+
+Let $\Sigma_M\subset M$ be the embedded sphere of the statement and $W\cong D^2\times S^2$ a closed tubular neighbourhood, with coordinates
+$(w,v)$, $|w|\leq1$, $v\in S^2\subset\R^3$. Let $X=M\setminus\inter W$. Here $n=4$ and $S^4\subset\C\times\R^3$ as in Section~\ref{sec:prelim}, with
+$\Sigma=\{z=0\}$ and the circle $C=\{x=0\}$.
+
+\emph{The first map.} Fix $\eta\in(0,\frac14)$ and a smooth function $\ell:[0,1]\to[0,1]$ with $\ell(t)=\sqrt{1-t^2}$ near $0$, $\ell'<0$ on
+$(0,1-\eta)$ and $\ell=0$ on $[1-\eta,1]$. On $W$ set
+\[
+  \phi_1(w,v)=\Big(\sqrt{1-\ell(|w|)^2}\;e^{i\arg w},\ \ell(|w|)\,v\Big).
+\]
+Near $w=0$ this is $(w,v)\mapsto(w,\sqrt{1-|w|^2}\,v)$, the standard embedding of $D^2\times S^2$ around $\Sigma$. On $\{|w|<1-\eta\}$
+it is a diffeomorphism onto $S^4\setminus C$, which we may assume orientation-preserving (replace $w$ by $\bar w$ otherwise). On the collar
+$\{1-\eta\leq|w|\leq1\}$ it is $(w,v)\mapsto e^{i\arg w}\in C$. Let $\Delta\subset S^4$ be an embedded closed $2$-disc with boundary $C$.
+The map $\partial X\to C\subset\Delta$, $(w,v)\mapsto e^{i\arg w}$, extends to a map $X\to\Delta$, because $\Delta$ is contractible, and the
+extension can be taken smooth, equal to $e^{i\arg w}$ near $\partial X$, and constant, with value $c_0$, on a non-empty open set $O\subset\inter X$.
+This defines $\phi_1:M\to S^4$. Its Jacobian is positive on $\{|w|<1-\eta\}$ and zero elsewhere, where the image lies in a surface. It
+has degree $1$, since a point outside $\Delta$ has exactly one preimage.
+
+\emph{Immersing a neighbourhood of $X$.} Let $U=X\cup\{|w|>1-2\eta\}$, an open set that retracts onto $X$. It is connected, since $\Sigma_M$ has
+codimension two, and it is not compact. The class dual to $\Sigma_M$ is the image of the Thom class in $H^2(M,M\setminus\Sigma_M;\Z/2)$,
+so it restricts to zero on $M\setminus\Sigma_M$; hence $w_2(U)=0$. As in Section~\ref{sec:prelim}, an open connected oriented
+four-manifold with $w_2=0$ has trivial tangent bundle, so $U$ has an orientation-preserving immersion in $\R^4$.
+
+\emph{The pair $(a,b)$, $a\geq1$, $b\geq0$.} Let $\phi$ be equal to $\phi_1$ except on $a-1$ disjoint closed balls in $O$, on each of which
+it is a collapse map with value $c_0$ outside the open ball (Lemma~\ref{lem:collapse}). Let $\psi_0$ be constant except on $b$ disjoint closed
+balls $D_1,\dots,D_b\subset\{0<|w|<1-2\eta\}$, on each of which it is a collapse map. Then $\deg\phi=a$, $\deg\psi_0=b$, $J_\phi\geq0$,
+$J_{\psi_0}\geq0$, and the zero set $R$ of $J_\phi+J_{\psi_0}$ is contained in $X\cup\{|w|\geq1-\eta\}$. The balls $D_j$ do not meet $U$, so $\psi_0$ is constant on $U$,
+which is an open neighbourhood of $R$ and immerses in $\R^4$. Lemma~\ref{lem:repair}, with $V=U$, gives
+$(\phi,\psi)\in D(M)$ with degrees $(a,b)$. Exchanging the maps gives $(0,b)$, $b\geq1$, and reflections give the pairs with $a,b\leq0$. \qed
+
+\paragraph{Examples.} If $M$ is spin, a small unknotted sphere in a ball is null-homologous and has trivial normal bundle. Let
+$P=\CP^2\#\CPb^2$, the non-trivial $S^2$-bundle over $S^2$, which is $\CP^2$ blown up at a point. With $H$ the class of a line and $E$ the exceptional class,
+$w_2(P)$ is the reduction of $H+E$, and the fibre of the ruling has class $H-E\equiv H+E$ modulo $2$ and trivial normal bundle. So
+Theorem~\ref{thm:beyond} applies to $P$, which is not spin. The same fibre works in $N\#P$ for $N$ spin. Finally
+$k\,\CP^2\#k\,\CPb^2\cong(k-1)(S^2\times S^2)\#P$, by the diffeomorphism $(S^2\times S^2)\#\CP^2\cong2\,\CP^2\#\CPb^2$~\cite{Wall1964}.
+
+\paragraph{Limits of the hypothesis.} By a theorem of Kervaire and Milnor, a class dual to $w_2$ that is represented by a smoothly embedded sphere has
+self-intersection congruent to the signature modulo $16$~\cite{KervaireMilnor1961}. The hypothesis of Theorem~\ref{thm:beyond} therefore
+forces $\sigma(M)\equiv0\pmod{16}$. It does not reach, for instance, $3\,\CP^2\#\CPb^2$, for which $w_2^2=0$ but $\sigma=2$.
+
+% =====================================================================================================
+\section{Explicit pairs}\label{sec:examples}
+
+The constructions above are explicit up to the choice of an immersion, and in simple cases everything can be written down. Jacobians
+below are taken with respect to $\alpha$ on the target.
+
+\subsection{A torus of one quantum}\label{sec:torusex}
+
+Let $T^2=\R^2/\Z^2$ with coordinates $(x,y)$ and $dV=dx\,dy$, and let $S(t)=e^{-1/t}/(e^{-1/t}+e^{-1/(1-t)})$ on $(0,1)$, extended by $0$
+and $1$. On $0\leq y<\frac12$ let $\phi$ have polar angle $\pi\,S\big((y-0.05)/0.4\big)$ and longitude $-2\pi x$: it covers the sphere once.
+On $\frac12\leq y<1$ let $\phi$ run back from the south pole to the north pole along a fixed meridian, with polar angle
+$\pi\big(1-S((y-0.55)/0.4)\big)$; this part has rank one. Then $J_\phi\geq0$, $\deg\phi=1$, and $J_\phi$ vanishes exactly outside the band
+$0.05<y<0.45$. The zero set is an annulus, which embeds in the plane. With $u=y-0.3$ modulo $1$, let
+$\chi(u)=S\big((u-0.02)/0.06\big)\big(1-S((u-0.82)/0.06)\big)$ and
+\[
+  \psi(x,y)=\sigma_p\big(\varepsilon\,\chi(u)\,(3-u)\,e^{-2\pi ix}\big),
+\]
+with $p$ the south pole. Where $\chi=1$, a region that contains the zero set of $J_\phi$, the map $\psi$ is an orientation-preserving
+immersion; where $\chi$ varies, $J_\phi\geq0.05$. Both Jacobians depend on $y$ only. For $\varepsilon=0.02$,
+\[
+  \min_{T^2}\,(J_\phi+J_\psi)=1.8\times10^{-3}>0,\qquad \deg\phi=1,\quad\deg\psi=0 .
+\]
+So $1\in q(T^2)$. For $\varepsilon=0.05$ the sum is negative in the zone where $\chi$ varies: the second map must be small where it is cut off.
+
+\subsection{Pairs \texorpdfstring{$(a,-k)$}{(a,-k)} on spheres}\label{sec:sphereex}
+
+On $S^n$ both maps can be taken with the symmetry of $g_a$. A map of the form
+$(z,x)\mapsto\big(P(r)e^{iq\theta},\sqrt{1-P(r)^2}\,\varpi\big)$ has Jacobian
+$q\,PP'(1-P^2)^{\frac{n-3}2}/\big(r(1-r^2)^{\frac{n-3}2}\big)$. Let $\Phi=g_a$ with $\delta=0.1$, and $\Psi=\iota\circ\hat g$, with $\iota$ a
+reflection and
+\[
+  \hat g(z,x)=\begin{cases}\big(\sigma(r)\,e^{ik\theta},\ \sqrt{1-\sigma(r)^2}\;\varpi\big), & r\geq\delta,\\[2pt]
+  \big(\varepsilon\,\tau(r)\,e^{-i\theta},\ \sqrt{1-\varepsilon^2\tau(r)^2}\;\varpi\big), & r\leq\delta .\end{cases}
+\]
+Here $\tau(r)=r$ near $0$ and $\tau$ decreases to $0$, with all its derivatives, at $r=\delta$; near $\Sigma$ the first component is
+$\varepsilon\bar z$ and $\Psi$ is a small orientation-preserving immersion, as in Lemma~\ref{lem:repair}. The function $\sigma$ increases
+from $0$ at $r=\delta$, with all derivatives vanishing there, to $1$ at $r=1$, with $\sigma(r)=r$ near $1$: the region $\{r\geq\delta\}$,
+which holds the fraction $u_\delta=(1-\delta^2)^{(n-1)/2}$ of the volume, is wrapped $k$ times over the whole sphere. In terms of the
+volume $u=(1-r^2)^{(n-1)/2}$ of $\{|z|\geq r\}$ and $U=(1-\sigma^2)^{(n-1)/2}$, the profile is $U=H(u)$ and $J_{\hat g}=k\,H'(u)$. One can
+choose $H$ with $H'\leq c_1$ for any $c_1>1/u_\delta$. Then on $\{r\geq\delta\}$
+\[
+  J_\Phi+J_\Psi=a-k\,H'(u)\geq a-k\,c_1>0\quad\text{as soon as } a>k \text{ and } \delta \text{ is small},
+\]
+and on $\{r<\delta\}$ the sum is positive for $\varepsilon$ small. With the profiles of the script, $\varepsilon=0.004$ and $c_1\leq1.055$,
+this gives pairs in $D(S^n)$ with degrees $(2,-1)$, $(3,-2)$, $(5,-4)$ and $(3,-1)$ for $n=2,3,4$. For $(2,-1)$ on $S^4$,
+$J_\Phi+J_\Psi\geq0.945$ on $\{r\geq0.1\}$, and the minimum over the sphere is $\varepsilon^2=1.6\times10^{-5}$, reached on $\Sigma$.
+
+\subsection{One quantum on the sphere bundles over \texorpdfstring{$S^2$}{S2}}\label{sec:bundleex}
+
+Let $M$ be $S^2\times S^2$ or $\CP^2\#\CPb^2$, glued from two charts $D^2\times S^2$ with coordinates $(w,v)$ and $(w',v')$, $w'=1/w$,
+and $v'=v$, respectively $v'=R_{\arg w}v$ with $R_\vartheta$ the rotation of angle $\vartheta$ about a fixed axis. The first map is the map
+$\phi_1$ of Section~\ref{sec:beyond} with $\eta=0.2$; on the second chart it is $(w',v')\mapsto\big(\mu(|w'|)e^{-i\arg w'},\sqrt{1-\mu(|w'|)^2}\,e_3\big)$,
+of rank two, where $\mu(t)=t$ near $0$ and $\mu=1$ near $1$. The zero set of $J_{\phi_1}$ is a neighbourhood of the fibre $w'=0$, and
+\[
+  (w',v')\mapsto\big(\operatorname{Im}w',\,(3+\operatorname{Re}w')\,v'\big)\in\R\times\R^3
+\]
+is an embedding of the chart onto the tubular neighbourhood of radius $1$ of a round $2$-sphere of radius $3$ in $\R^3\subset\R^4$. Call it $E$.
+The second map is $\psi=\sigma_p(\varepsilon\chi E)$, with a cut-off $\chi$ supported in $|w|\geq0.6$. For $\varepsilon=0.03$, on $9\times10^5$
+random points of the two charts, $J_\phi+J_\psi>0$ with minimum $3.2\times10^{-6}$, and the integrals of the Jacobians give degrees $1.00$ and
+$0.00$, for both bundles. The twist of $\CP^2\#\CPb^2$ enters only through $\psi$.
+
+% =====================================================================================================
+\section{What remains open}\label{sec:open}
+
+\begin{itemize}
+\item \emph{Four-manifolds with $w_2^2=0$ that are not covered by Theorem~\ref{thm:beyond}}, such as $3\,\CP^2\#\CPb^2$. According
+  to~\cite{CCMjhep,Sevennec2014}, $D(M)$ is not empty for them, but we do not know which integers belong to $q(M)$, nor whether one quantum
+  is possible.
+\item \emph{Negative degrees beyond spin.} Theorem~\ref{thm:beyond} gives the pairs with $a,b\geq0$. The construction of
+  Section~\ref{sec:proof} for $(a,-k)$ composes the first map with $g_a$, which creates a zero set around a sphere; we have not examined when a
+  neighbourhood of the resulting zero set still immerses.
+\item \emph{Higher dimensions.} Theorem~\ref{thm:main} holds in every dimension for almost parallelizable manifolds. The necessary
+  condition of~\cite[Lemma~8]{CCMjhep} is weaker, and the gap is not explored here.
+\item \emph{Which pairs are selected.} Theorem~\ref{thm:main} shows that topology puts no restriction on the pair of degrees beyond
+  $a+b\neq0$. In particular the decomposition of a given volume $m$ into two degrees is not determined, and any preference for some
+  pairs would have to come from dynamics.
+\end{itemize}
+
+% =====================================================================================================
+\section{Numerical checks}\label{sec:code}
+
+The scripts are available at \url{https://github.com/hugohertault/small-quantized-volumes} (Python~3 with NumPy). They do not
+replace the proofs; they check the explicit pairs of Section~\ref{sec:examples}.
+\begin{itemize}
+\item \texttt{check\_torus\_one\_quantum.py} (Section~\ref{sec:torusex}): analytic derivatives against finite differences; $J_\phi\geq0$,
+  $\deg\phi=1$, $\deg\psi=0$; positivity of $J_\phi+J_\psi$ on $2\times10^6$ values of $y$ with a Lipschitz margin; failure for
+  $\varepsilon=0.05$. 8 checks.
+\item \texttt{check\_sphere\_negative.py} (Section~\ref{sec:sphereex}): the radial Jacobian formulas against finite differences of the
+  maps in ambient coordinates, for $n=2,3,4$; then, for the four pairs of degrees and the three dimensions, $J_\Phi=a$ on $\{r\geq\delta\}$,
+  positivity of $J_\Phi+J_\Psi$ on $2\times10^6$ radii, and the degrees by quadrature. 14 checks.
+\item \texttt{check\_sphere\_bundles.py} (Section~\ref{sec:bundleex}): agreement of both maps on the overlap of the charts, positivity of
+  $J_\phi+J_\psi$ on $9\times10^5$ random points, degrees by Monte Carlo integration, for both bundles. 8 checks.
+\end{itemize}
+All 30 checks pass.
+
+\begin{thebibliography}{99}
+\bibitem{CCMprl} A.~H. Chamseddine, A.~Connes and V.~Mukhanov, ``Quanta of geometry: noncommutative aspects,'' Phys.\ Rev.\ Lett.\
+  \textbf{114} (2015) 091302, arXiv:1409.2471.
+\bibitem{CCMjhep} A.~H. Chamseddine, A.~Connes and V.~Mukhanov, ``Geometry and the quantum: basics,'' JHEP \textbf{12} (2014) 098,
+  arXiv:1411.0977.
+\bibitem{Sevennec2014} B.~S\'evennec, ``Janus immersions in the product of two $n$-spheres,'' preprint (2014), cited in~\cite{CCMjhep}.
+\bibitem{Connes2017} A.~Connes, ``Geometry and the quantum,'' in \emph{Foundations of Mathematics and Physics One Century After Hilbert},
+  Springer (2018), arXiv:1703.02470.
+\bibitem{IoriPiergallini2002} M.~Iori and R.~Piergallini, ``4-manifolds as covers of the 4-sphere branched over non-singular surfaces,''
+  Geom.\ Topol.\ \textbf{6} (2002) 393--401.
+\bibitem{Piergallini1995} R.~Piergallini, ``Four-manifolds as 4-fold branched covers of $S^4$,'' Topology \textbf{34} (1995) 497--508.
+\bibitem{Hirsch1961} M.~W. Hirsch, ``On imbedding differentiable manifolds in euclidean space,'' Ann.\ of Math.\ \textbf{73} (1961) 566--571.
+\bibitem{Poenaru1962} V.~Po\'enaru, ``Sur la th\'eorie des immersions,'' Topology \textbf{1} (1962) 81--100.
+\bibitem{Phillips1967} A.~Phillips, ``Submersions of open manifolds,'' Topology \textbf{6} (1967) 171--206.
+\bibitem{KervaireMilnor1963} M.~A. Kervaire and J.~W. Milnor, ``Groups of homotopy spheres: I,'' Ann.\ of Math.\ \textbf{77} (1963) 504--537.
+\bibitem{Moser1965} J.~Moser, ``On the volume elements on a manifold,'' Trans.\ Amer.\ Math.\ Soc.\ \textbf{120} (1965) 286--294.
+\bibitem{Banyaga1974} A.~Banyaga, ``Formes-volume sur les vari\'et\'es \`a bord,'' Enseign.\ Math.\ \textbf{20} (1974) 127--131.
+\bibitem{DacorognaMoser1990} B.~Dacorogna and J.~Moser, ``On a partial differential equation involving the Jacobian determinant,''
+  Ann.\ Inst.\ H.\ Poincar\'e Anal.\ Non Lin\'eaire \textbf{7} (1990) 1--26.
+\bibitem{Wall1964} C.~T.~C. Wall, ``On simply-connected 4-manifolds,'' J.\ London Math.\ Soc.\ \textbf{39} (1964) 141--149.
+\bibitem{KervaireMilnor1961} M.~A. Kervaire and J.~W. Milnor, ``On 2-spheres in 4-manifolds,'' Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{47}
+  (1961) 1651--1657.
+\end{thebibliography}
+
+\end{document}
